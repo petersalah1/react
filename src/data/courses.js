@@ -125,7 +125,7 @@ const courses = [
     title: "Entity Framework Core Advanced",
     category: "Backend",
     price: 100,
-    isSpecial: false,
+    isSpecial: true,
     isCompleted: false
   },
   {
@@ -134,7 +134,7 @@ const courses = [
     category: "Backend",
     price: 100,
     isSpecial: false,
-    isCompleted: false
+    isCompleted: true
   },
   {
     id: 18,
@@ -158,7 +158,7 @@ const courses = [
     category: "General",
     price: 0,
     isSpecial: false,
-    isCompleted: false
+    isCompleted: true
   },
   {
     id: 21,
@@ -166,14 +166,14 @@ const courses = [
     category: "General",
     price: 0,
     isSpecial: false,
-    isCompleted: false
+    isCompleted: true
   },
   {
     id: 22,
     title: "Figma for Developers",
     category: "General",
-    price: 0,
-    isSpecial: false,
+    price: 120,
+    isSpecial: true,
     isCompleted: false
   },
   {
