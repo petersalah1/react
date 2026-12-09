@@ -47,6 +47,7 @@
               Search courses
             </label>
             <input
+            value={search}
               type="text"
               onChange={(e) => setSearch(e.target.value)}
               id="search"

@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 
 export default function Header() {
   return (
@@ -6,9 +6,9 @@ export default function Header() {
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-4 sm:flex-row">
         <h1 className="text-xl font-extrabold tracking-tight text-white">Courses</h1>
         <nav className="flex items-center gap-1 rounded-full bg-white/5 p-1 text-sm font-medium text-slate-300">
-          <Link to="/" className="rounded-full px-4 py-2 transition-colors hover:bg-white/10 hover:text-white">Home</Link>
-          <Link to="courses" className="rounded-full px-4 py-2 transition-colors hover:bg-white/10 hover:text-white">Courses</Link>
-          <Link to="about" className="rounded-full px-4 py-2 transition-colors hover:bg-white/10 hover:text-white">About</Link>
+          <NavLink to="/" className="rounded-full px-4 py-2 transition-colors hover:bg-white/10 hover:text-white">Home</NavLink>
+          <NavLink to="courses" className="rounded-full px-4 py-2 transition-colors hover:bg-white/10 hover:text-white">Courses</NavLink>
+          <NavLink to="about" className="rounded-full px-4 py-2 transition-colors hover:bg-white/10 hover:text-white">About</NavLink>
         </nav>
       </div>
     </header>

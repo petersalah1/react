@@ -5,6 +5,7 @@ import { Route } from 'react-router-dom';
 import { Routes } from 'react-router-dom';
 import Home from './Pages/Home';
 import About from './Pages/About';
+import NotFound from './Components/NotFound';
 
 export default function App() {
   return (
@@ -15,6 +16,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="courses" element={<Courses />} />
           <Route path="About" element={<About />} />
+          <Route path='*' element={<NotFound />} />
         </Routes>
       </main>
       <Footer />
