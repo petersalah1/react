@@ -6,11 +6,29 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  color: #172033;
+  background: #f5f7fb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
 }
 
 body {
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
-  background-color: #f8fafc;
+  background:
+    radial-gradient(ellipse at 10% 0%, rgb(219 234 254 / 38%), transparent 34rem),
+    #f5f7fb;
+}
+
+::selection {
+  color: #fff;
+  background: #2563eb;
 }

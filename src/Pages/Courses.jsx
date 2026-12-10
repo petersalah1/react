@@ -41,7 +41,7 @@
 
         <State courses={specialOnlyFilter} />
 
-        <div className="mb-8 flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-end sm:p-5">
+        <div className="mb-8 flex flex-col gap-4 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:flex-row sm:items-end sm:p-5">
           <div className="flex-1">
             <label htmlFor="search" className="mb-2 block text-sm font-semibold text-slate-700">
               Search courses
