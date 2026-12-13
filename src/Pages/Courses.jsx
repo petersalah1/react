@@ -38,8 +38,8 @@ export default function Courses() {
   };
 
   return (
-    <section className="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-14 lg:px-10">
-      <header className="relative isolate mb-8 overflow-hidden rounded-4xl bg-slate-950 px-6 py-10 shadow-2xl shadow-slate-900/10 sm:px-10 sm:py-14">
+    <section className="mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-12 lg:px-10">
+      <header className="relative isolate mb-8 overflow-hidden rounded-[2rem] bg-slate-950 px-6 py-9 shadow-2xl shadow-slate-900/10 sm:px-10 sm:py-12">
         <div aria-hidden="true" className="absolute -right-20 -top-32 -z-10 size-96 rounded-full bg-blue-500/30 blur-3xl" />
         <div aria-hidden="true" className="absolute -bottom-48 left-1/3 -z-10 size-80 rounded-full bg-indigo-500/20 blur-3xl" />
         <div className="relative flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
@@ -48,7 +48,7 @@ export default function Courses() {
               <span aria-hidden="true" className="size-1.5 rounded-full bg-sky-300" />
               Keep growing
             </span>
-            <h1 className="mt-5 text-4xl font-black tracking-tight text-white sm:text-5xl">
+            <h1 className="mt-5 text-4xl font-black leading-[1.08] tracking-tight text-white sm:text-5xl">
               Learn something
               <span className="block text-blue-300">that moves you forward.</span>
             </h1>
@@ -73,7 +73,7 @@ export default function Courses() {
 
       <div className="mt-8">
         {SpecialCourses.length > 0 ? (
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
             {SpecialCourses.map((course) => (
               <Card key={course.id} {...course} />
             ))}

@@ -23,9 +23,32 @@ body {
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
+  color: #172033;
   background:
-    radial-gradient(ellipse at 10% 0%, rgb(219 234 254 / 38%), transparent 34rem),
+    radial-gradient(ellipse at 10% 0%, rgb(219 234 254 / 48%), transparent 34rem),
+    radial-gradient(ellipse at 100% 35%, rgb(224 231 255 / 28%), transparent 32rem),
     #f5f7fb;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+a {
+  text-decoration: none;
+}
+
+button,
+a,
+input,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::placeholder {
+  opacity: 1;
 }
 
 ::selection {

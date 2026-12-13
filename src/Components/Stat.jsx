@@ -16,7 +16,7 @@ export default function Stat({courses}) {
       {stats.map((stat) => (
         <article
           key={stat.label}
-          className="relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm shadow-slate-900/5 sm:p-5"
+          className="relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm shadow-slate-900/5 transition hover:-translate-y-0.5 hover:shadow-md hover:shadow-slate-900/5 sm:p-5"
         >
           <span aria-hidden="true" className={`absolute inset-x-0 top-0 h-1 ${stat.accent}`} />
           <p className="text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">

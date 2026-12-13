@@ -49,7 +49,7 @@ export default function CoursesFilter({ SpecialCourses, courses, search, setSear
           </select>
         </div>
 
-        <div className="flex min-h-12 items-center justify-between gap-4 rounded-xl border border-slate-200 bg-slate-50 px-4">
+        <div className="flex min-h-12 items-center justify-between gap-4 rounded-xl border border-slate-200 bg-slate-50 px-4 transition-colors has-[:checked]:border-blue-200 has-[:checked]:bg-blue-50/60">
           <label htmlFor="special-only" className="cursor-pointer text-sm font-semibold text-slate-700">
             Special courses
           </label>
