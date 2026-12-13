@@ -2,7 +2,7 @@
 const courses = [
   {
     id: 1,
-    title: "Learn ReactJS (Elzero Web School)",
+    title: "Learn ReactJS",
     category: "Frontend",
     price: 0,
     isSpecial: true,

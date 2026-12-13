@@ -1,90 +1,96 @@
-  import courses from '../data/courses';
-  import Card from '../Components/Card';
-  import { useState } from 'react';
-  import State from '../Components/State';
-  export default function Courses() {
-    const [search, setSearch] = useState('');
-    const [priceFilter, setPriceFilter] = useState('all');
-    const [specialOnly, setSpecialOnly] = useState(false);
-    const searchFilter = courses.filter((course) => {
-      if (course.title.toLowerCase().includes(search.toLowerCase())) {
-        return true;
-      }
-    });
-    const priceFiltered = searchFilter.filter((course) => {
-      if (course.price === 0 && priceFilter === 'free') {
-        return true;
-      }
-      if (course.price !== 0 && priceFilter === 'paid') {
-        return true;
-      }
-      if (priceFilter === 'all') {
-        return true;
-      }
-    });
+import { useState } from 'react';
+import Card from '../Components/Card';
+import Stat from '../Components/Stat';
+import courses from '../data/courses';
+import CoursesFilter from '../Components/CoursesFilter';
 
-    const specialOnlyFilter = priceFiltered.filter((course) => {
-      if (!specialOnly) return true;
+export default function Courses() {
+  const [search, setSearch] = useState('');
+  const [price, setPrice] = useState('all');
+  const [specialOnly, setSpecialOnly] = useState(false);
+
+  const SearchCourses = courses.filter((course) => {
+    if (course.title.toLowerCase().includes(search.toLowerCase())) {
+      return true;
+    }
+    return false;
+  });
+  const PriceCourses = SearchCourses.filter((course) => {
+    if (price === 'free') {
+      return course.price === 0;
+    }
+    if (price === 'paid') {
+      return course.price > 0;
+    }
+    return true;
+  });
+  const SpecialCourses = PriceCourses.filter((course) => {
+    if (specialOnly) {
       return course.isSpecial;
-    }); 
+    }
+    return true;
+  });
 
-    return (
-      <section className="mx-auto max-w-7xl px-4 py-8 sm:py-12">
-        <div className="relative mb-8 overflow-hidden rounded-3xl bg-linear-to-br from-slate-950 via-blue-950 to-indigo-900 px-6 py-9 shadow-xl shadow-blue-950/10 sm:px-10 sm:py-12">
-          <div className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full bg-blue-500/20 blur-3xl" />
-          <div className="relative">
-            <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-blue-200">Learning library</p>
-            <h2 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Explore courses</h2>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-300 sm:text-base">Find a course to build your skills and keep learning.</p>
+  const resetFilters = () => {
+    setSearch('');
+    setPrice('all');
+    setSpecialOnly(false);
+  };
+
+  return (
+    <section className="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-14 lg:px-10">
+      <header className="relative isolate mb-8 overflow-hidden rounded-4xl bg-slate-950 px-6 py-10 shadow-2xl shadow-slate-900/10 sm:px-10 sm:py-14">
+        <div aria-hidden="true" className="absolute -right-20 -top-32 -z-10 size-96 rounded-full bg-blue-500/30 blur-3xl" />
+        <div aria-hidden="true" className="absolute -bottom-48 left-1/3 -z-10 size-80 rounded-full bg-indigo-500/20 blur-3xl" />
+        <div className="relative flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
+          <div className="max-w-2xl">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-blue-100">
+              <span aria-hidden="true" className="size-1.5 rounded-full bg-sky-300" />
+              Keep growing
+            </span>
+            <h1 className="mt-5 text-4xl font-black tracking-tight text-white sm:text-5xl">
+              Learn something
+              <span className="block text-blue-300">that moves you forward.</span>
+            </h1>
+            <p className="mt-4 max-w-xl text-sm leading-6 text-slate-300 sm:text-base">Explore practical courses, build new skills, and keep track of your progress.</p>
+          </div>
+          <div className="flex shrink-0 items-center gap-3 rounded-2xl border border-white/10 bg-white/10 px-4 py-3 backdrop-blur sm:mb-1">
+            <span aria-hidden="true" className="grid size-11 place-items-center rounded-xl bg-blue-400/15 text-lg font-black text-blue-200">
+              {courses.length}
+            </span>
+            <span className="text-sm font-semibold leading-5 text-white">
+              courses to
+              <br />
+              explore
+            </span>
           </div>
         </div>
+      </header>
 
-        <State courses={specialOnlyFilter} />
+      <Stat courses={SpecialCourses} />
 
-        <div className="mb-8 flex flex-col gap-4 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:flex-row sm:items-end sm:p-5">
-          <div className="flex-1">
-            <label htmlFor="search" className="mb-2 block text-sm font-semibold text-slate-700">
-              Search courses
-            </label>
-            <input
-            value={search}
-              type="text"
-              onChange={(e) => setSearch(e.target.value)}
-              id="search"
-              placeholder="Search by course title..."
-              className="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-100"
-            />
+      <CoursesFilter search={search} setSearch={setSearch} price={price} setPrice={setPrice} specialOnly={specialOnly} setSpecialOnly={setSpecialOnly} SpecialCourses={SpecialCourses} courses={courses} resetFilters={resetFilters} />
+
+      <div className="mt-8">
+        {SpecialCourses.length > 0 ? (
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {SpecialCourses.map((course) => (
+              <Card key={course.id} {...course} />
+            ))}
           </div>
-          <div className="sm:w-52">
-            <label htmlFor="course-price" className="mb-2 block text-sm font-semibold text-slate-700">
-              Course price
-            </label>
-            <select
-              id="course-price"
-              value={priceFilter}
-              onChange={(e) => setPriceFilter(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-100">
-              <option value="all">All prices</option>
-              <option value="free">Free</option>
-              <option value="paid">Paid</option>
-            </select>
+        ) : (
+          <div className="rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center">
+            <div aria-hidden="true" className="mx-auto grid size-12 place-items-center rounded-2xl bg-slate-100 text-xl text-slate-500">
+              ?
+            </div>
+            <h2 className="mt-4 text-lg font-extrabold text-slate-900">No courses found</h2>
+            <p className="mt-1 text-sm text-slate-500">Try another search or clear your filters.</p>
+            <button type="button" onClick={resetFilters} className="mt-5 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-200">
+              Clear filters
+            </button>
           </div>
-          <label htmlFor="special" className="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold capitalize text-slate-700 transition hover:border-blue-300 hover:bg-blue-50 sm:mb-0">
-            <input id="special" type="checkbox" checked={specialOnly} onChange={(e) => setSpecialOnly(e.target.checked)} className="h-4 w-4 accent-blue-600" />
-            Special only
-          </label>
-          <button disabled={search === "" && priceFilter === "all" && specialOnly ===  false} className="min-h-12 w-full disabled:cursor-not-allowed disabled:opacity-50 shrink-0 rounded-xl cursor-pointer px-6 text-sm font-bold text-white shadow-sm transition bg-blue-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-200 active:scale-[0.98] sm:w-auto" type='button' onClick={() => {
-            setSearch("");
-            setSpecialOnly(false);
-            setPriceFilter("all")
-          }}>Reset</button>
-        </div>
-
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {specialOnlyFilter.map((course) => (
-            <Card key={course.id} {...course} />
-          ))}
-        </div>
-      </section>
-    );
-  }
+        )}
+      </div>
+    </section>
+  );
+}
