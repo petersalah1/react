@@ -5,7 +5,7 @@ export default function Header() {
     <header className="sticky top-0 z-20 border-b border-slate-200/70 bg-white/90 text-slate-900 shadow-sm shadow-slate-900/5 backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-8 gap-y-3 px-5 py-3 sm:flex-nowrap sm:px-8 sm:py-3.5 lg:px-10">
         <NavLink to='/' className="flex items-center gap-3" aria-label="Courses home">
-          <span className="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 text-lg font-black text-white shadow-lg shadow-blue-600/25">
+          <span className="grid size-10 place-items-center rounded-xl bg-linear-to-br from-blue-500 to-indigo-600 text-lg font-black text-white shadow-lg shadow-blue-600/25">
             C
           </span>
           <span className="text-xl font-extrabold tracking-tight">
@@ -41,6 +41,18 @@ export default function Header() {
             }
           >
             Courses
+          </NavLink>
+          <NavLink
+            to="/users"
+            className={({ isActive }) =>
+              `rounded-full px-5 py-2.5 transition-colors ${
+                isActive
+                  ? "bg-white text-blue-700 shadow-sm"
+                  : "hover:bg-white/80 hover:text-blue-700"
+              }`
+            }
+          >
+            Users
           </NavLink>
           <NavLink
             to="/about"
