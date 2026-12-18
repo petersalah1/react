@@ -173,23 +173,6 @@ export default function Users() {
                 )}
               </div>
             )}
-
-            <div className="mt-auto pt-5">
-              <div className="flex items-center justify-between border-t border-slate-100 pt-4 text-xs font-semibold text-slate-500">
-                <span className="inline-flex items-center gap-2 text-emerald-700">
-                  <span
-                    aria-hidden="true"
-                    className="size-2 rounded-full bg-emerald-500"
-                  />
-                  Active member
-                </span>
-                {user.id !== undefined && (
-                  <span className="rounded-lg bg-slate-50 px-2.5 py-1 font-bold text-slate-700">
-                    ID #{user.id}
-                  </span>
-                )}
-              </div>
-            </div>
           </article>
         ))}
       </div>
