@@ -9,7 +9,6 @@ export default function Login() {
     const savedUser = JSON.parse(localStorage.getItem('userData'));
     return savedUser ? savedUser : null;
   });
-  console.log(userLogged);
 
   function handleSubmit(e) {
     e.preventDefault();
