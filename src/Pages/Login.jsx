@@ -1,14 +1,13 @@
-import { useState } from 'react';
+import { useContext, useState } from 'react';
+import AuthContext from '../context/AuthContext';
 
 export default function Login() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [userLogged, setUserLogged] = useState(() => {
-    const savedUser = JSON.parse(localStorage.getItem('userData'));
-    return savedUser ? savedUser : null;
-  });
+
+  const { loggedUser, login } = useContext(AuthContext);
 
   function handleSubmit(e) {
     e.preventDefault();
@@ -32,36 +31,22 @@ export default function Login() {
           id: data.id,
           firstName: data.firstName,
         };
-        setUserLogged(user);
-        localStorage.setItem('userData', JSON.stringify(user));
+        login(user);
+        setUsername('');
+        setPassword('');
       })
       .catch((problem) => setError(problem.message))
       .finally(() => setIsLoading(false));
   }
 
-  function logOut() {
-    localStorage.removeItem('userData');
-    // reset states
-    setUsername('');
-    setPassword('');
-    setError('');
-    setIsLoading(false);
-    setUserLogged(null);
-  }
-
-  if (userLogged) {
+  if (loggedUser) {
     return (
       <section className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-12">
         <div className="w-full max-w-md rounded-2xl border border-slate-200 border-t-4 border-t-blue-600 bg-white px-8 py-10 shadow-lg sm:px-10">
-          <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-50 text-3xl">👋</div>
 
-          <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">Welcome Back {userLogged.firstName}</h1>
+          <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">Welcome Back {loggedUser.firstName}</h1>
 
           <p className="mt-3 text-sm text-slate-500">You Logged In Page..</p>
-
-          <button onClick={logOut} className="mt-8 w-full rounded-xl bg-red-600 px-4 py-3 font-bold text-white transition hover:bg-red-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600">
-            Logout
-          </button>
         </div>
       </section>
     );
