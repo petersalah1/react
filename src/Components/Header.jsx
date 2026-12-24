@@ -1,9 +1,9 @@
 import { useContext } from 'react';
 import { NavLink } from 'react-router-dom';
-import AuthContext from '../context/AuthContext';
+import useAuth from '../hooks/useAuth';
 
 export default function Header() {
-  const { loggedUser, logout } = useContext(AuthContext);
+  const { loggedUser, logout } = useAuth();
   return (
     <header className="sticky top-0 z-20 border-b border-slate-200/70 bg-white/90 text-slate-900 shadow-sm shadow-slate-900/5 backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-8 gap-y-3 px-5 py-3 sm:flex-nowrap sm:px-8 sm:py-3.5 lg:px-10">

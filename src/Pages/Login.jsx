@@ -1,5 +1,5 @@
-import { useContext, useState } from 'react';
-import AuthContext from '../context/AuthContext';
+import { useState } from 'react';
+import useAuth from '../hooks/useAuth';
 
 export default function Login() {
   const [username, setUsername] = useState('');
@@ -7,7 +7,7 @@ export default function Login() {
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
-  const { loggedUser, login } = useContext(AuthContext);
+  const { loggedUser, login } = useAuth();
 
   function handleSubmit(e) {
     e.preventDefault();
