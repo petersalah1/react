@@ -1,4 +1,3 @@
-import { useContext } from 'react';
 import { NavLink } from 'react-router-dom';
 import useAuth from '../hooks/useAuth';
 
@@ -21,25 +20,31 @@ export default function Header() {
           <NavLink to="/courses" className={({ isActive }) => `rounded-full px-5 py-2.5 transition-colors ${isActive ? 'bg-white text-blue-700 shadow-sm' : 'hover:bg-white/80 hover:text-blue-700'}`}>
             Courses
           </NavLink>
-          <NavLink to="/users" className={({ isActive }) => `rounded-full px-5 py-2.5 transition-colors ${isActive ? 'bg-white text-blue-700 shadow-sm' : 'hover:bg-white/80 hover:text-blue-700'}`}>
-            Users
-          </NavLink>
+
           <NavLink to="/about" className={({ isActive }) => `rounded-full px-5 py-2.5 transition-colors ${isActive ? 'bg-white text-blue-700 shadow-sm' : 'hover:bg-white/80 hover:text-blue-700'}`}>
             About
           </NavLink>
           {loggedUser ? (
-            ''
+            <>
+              <NavLink to="/profile" className={({ isActive }) => `rounded-full px-5 py-2.5 transition-colors ${isActive ? 'bg-white text-blue-700 shadow-sm' : 'hover:bg-white/80 hover:text-blue-700'}`}>
+                Profile
+              </NavLink>
+              <NavLink to="/users" className={({ isActive }) => `rounded-full px-5 py-2.5 transition-colors ${isActive ? 'bg-white text-blue-700 shadow-sm' : 'hover:bg-white/80 hover:text-blue-700'}`}>
+                Users
+              </NavLink>
+            </>
           ) : (
             <NavLink to="/login" className={({ isActive }) => `rounded-full px-5 py-2.5 transition-colors ${isActive ? 'bg-white text-blue-700 shadow-sm' : 'hover:bg-white/80 hover:text-blue-700'}`}>
               Login
             </NavLink>
           )}
         </nav>
+
         {loggedUser && (
           <button
             onClick={logout}
             className="inline-flex items-center gap-2 rounded-full bg-red-700 px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-blue-600/20 transition-all hover:-translate-y-0.5 hover:bg-red-800 hover:shadow-blue-700/25 sm:px-5 sm:py-3 cursor-pointer">
-            Logout
+            Logout →
           </button>
         )}
       </div>
