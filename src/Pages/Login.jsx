@@ -41,11 +41,9 @@ export default function Login() {
       .finally(() => setIsLoading(false));
   }
 
-  const destnation = location.state?.from || "profile";
-  
-
   if (loggedUser) {
-    return <Navigate to={destnation} replace />
+    const destnation = location.state?.from || '/profile';
+    return <Navigate to={destnation} replace />;
   }
 
   return (
