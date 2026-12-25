@@ -1,5 +1,4 @@
 export default function CoursesFilter({ SpecialCourses, courses, search, setSearch, price, setPrice, specialOnly, setSpecialOnly, resetFilters }) {
-  // console.log(props);
 
   return (
     <div className="mt-8 rounded-3xl border border-slate-200/80 bg-white p-5 shadow-sm shadow-slate-900/5 sm:p-6">

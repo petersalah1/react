@@ -3,6 +3,13 @@ import useAuth from '../hooks/useAuth';
 
 export default function Header() {
   const { loggedUser, logout } = useAuth();
+
+
+  const style = {
+    active: 'bg-white text-blue-700 shadow-sm',
+    noActive: 'hover:bg-white/80 hover:text-blue-700',
+    basic: 'rounded-full px-5 py-2.5 transition-colors',
+  }
   return (
     <header className="sticky top-0 z-20 border-b border-slate-200/70 bg-white/90 text-slate-900 shadow-sm shadow-slate-900/5 backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-8 gap-y-3 px-5 py-3 sm:flex-nowrap sm:px-8 sm:py-3.5 lg:px-10">
@@ -14,27 +21,27 @@ export default function Header() {
         </NavLink>
 
         <nav aria-label="Main navigation" className="order-3 flex w-full items-center justify-center gap-1 rounded-2xl border border-slate-200/80 bg-slate-50 p-1 text-sm font-semibold text-slate-600 sm:order-0 sm:w-auto sm:rounded-full">
-          <NavLink to="/" end className={({ isActive }) => `rounded-full px-5 py-2.5 transition-colors ${isActive ? 'bg-white text-blue-700 shadow-sm' : 'hover:bg-white/80 hover:text-blue-700'}`}>
+          <NavLink to="/" end className={({ isActive }) => `${style.basic} ${isActive ? style.active : style.noActive}`}>
             Home
           </NavLink>
-          <NavLink to="/courses" className={({ isActive }) => `rounded-full px-5 py-2.5 transition-colors ${isActive ? 'bg-white text-blue-700 shadow-sm' : 'hover:bg-white/80 hover:text-blue-700'}`}>
+          <NavLink to="/courses" className={({ isActive }) => `${style.basic} ${isActive ? style.active : style.noActive}`}>
             Courses
           </NavLink>
 
-          <NavLink to="/about" className={({ isActive }) => `rounded-full px-5 py-2.5 transition-colors ${isActive ? 'bg-white text-blue-700 shadow-sm' : 'hover:bg-white/80 hover:text-blue-700'}`}>
+          <NavLink to="/about" className={({ isActive }) => `${style.basic} ${isActive ? style.active : style.noActive}`}>
             About
           </NavLink>
           {loggedUser ? (
             <>
-              <NavLink to="/profile" className={({ isActive }) => `rounded-full px-5 py-2.5 transition-colors ${isActive ? 'bg-white text-blue-700 shadow-sm' : 'hover:bg-white/80 hover:text-blue-700'}`}>
+              <NavLink to="/profile" className={({ isActive }) => `${style.basic} ${isActive ? style.active : style.noActive}`}>
                 Profile
               </NavLink>
-              <NavLink to="/users" className={({ isActive }) => `rounded-full px-5 py-2.5 transition-colors ${isActive ? 'bg-white text-blue-700 shadow-sm' : 'hover:bg-white/80 hover:text-blue-700'}`}>
+              <NavLink to="/users" className={({ isActive }) => `${style.basic} ${isActive ? style.active : style.noActive}`}>
                 Users
               </NavLink>
             </>
           ) : (
-            <NavLink to="/login" className={({ isActive }) => `rounded-full px-5 py-2.5 transition-colors ${isActive ? 'bg-white text-blue-700 shadow-sm' : 'hover:bg-white/80 hover:text-blue-700'}`}>
+            <NavLink to="/login" className={({ isActive }) => `${style.basic} ${isActive ? style.active : style.noActive}`}>
               Login
             </NavLink>
           )}

@@ -16,6 +16,7 @@ export default function Login() {
     setError('');
     if (username.trim() === '' || password.trim() === '') {
       setError('Username & Password Cant Be Empty');
+      return;
     }
 
     setIsLoading(true);
@@ -62,7 +63,9 @@ export default function Login() {
           <input
             type="text"
             id="username"
+            autoComplete='username'
             placeholder="Enter Your Username"
+            value={username}
             className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-100"
             onChange={(e) => setUsername(e.target.value)}
           />
@@ -76,7 +79,9 @@ export default function Login() {
           <input
             type="password"
             id="password"
+            autoComplete='password'
             placeholder="Enter Your Password"
+            value={password}
             className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-100"
             onChange={(e) => setPassword(e.target.value)}
           />
